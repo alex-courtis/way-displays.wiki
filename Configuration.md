@@ -246,32 +246,38 @@ COMMANDS
 
 ## Examples
 
-Show the active configuration, commands and current display state
+### Show the active configuration, commands and current display state
+
 ```sh
 way-displays -g
 ```
 
-Arrange left to right, aligned at the bottom
+### Arrange left to right, aligned at the bottom
+
 ```sh
 way-displays -s ARRANGE_ALIGN row bottom
 ```
 
-Set the order for arrangement
+### Set the order for arrangement
+
 ```sh
 way-displays -s ORDER HDMI-1 "monitor maker ABC model XYZ" eDP-1
 ```
 
-Set a scale
+### Set a scale
+
 ```sh
 way-displays -s SCALE "eDP-1" 3
 ```
 
-Use 3840x2160@24Hz
+### Use 3840x2160@24Hz
+
 ```sh
 way-displays -s MODE HDMI-A-1 3840 2160 24
 ```
 
-Persist your changes to your `cfg.yaml`
+### Persist your changes to your `cfg.yaml`
+
 ```sh
 way-displays -w
 ```
