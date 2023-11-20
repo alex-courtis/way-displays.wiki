@@ -1,3 +1,15 @@
+# Logs Tell You Everything
+
+The logs contain initial state and configuration. Any changes, from any source such as CLI, hotplug, `cfg.yaml` changes etc.
+
+It's best practice to direct logs to a file on startup e.g.
+
+```sh
+way-displays > /tmp/way-displays.${XDG_VTNR}.${USER}.log 2>&1
+```
+
+Please attach logs when raising an issue.
+
 # Known Issues with Workarounds
 
 ## Laptop Lid Not Detected - Permission Denied
