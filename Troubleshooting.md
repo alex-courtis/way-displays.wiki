@@ -20,6 +20,10 @@ W [10:09:44.542] WARNING: open '/dev/input/event0' failed 13: 'Permission denied
 
 User must be in the `input` group to monitor libinput events.
 
+```sh
+sudo usermod -a -G input "${USER}"
+```
+
 ## Laptop Lid Not Closed At Startup
 
 Fixed in [libinput 1.21.0](https://gitlab.freedesktop.org/libinput/libinput/-/releases/1.21.0).
