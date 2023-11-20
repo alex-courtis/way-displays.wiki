@@ -6,9 +6,9 @@ Clients send an [!!ipc_request](./YAML Syntax.md#ipc_request) and will receive a
 
 # Response
 
-[STATE](./YAML Syntax#state) contains the device states.
+[STATE](./YAML-Syntax) contains the device states.
 
-[CFG](./YAML Syntax#cfg) contains the active configuration.
+[CFG](./YAML-Syntax#cfg) contains the active configuration.
 
 `MESSAGES` contains human readable messages by [!!log_threshold](./YAML Syntax#log_threshold) as written by the server. These are intended to be streamed to the user.
 
