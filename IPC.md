@@ -2,7 +2,7 @@ way-displays server creates a socket `${XDG_RUNTIME_DIR}/way-displays.${XDG_VTNR
 
 `$WAYLAND_DISPLAY` must be set and `$XDG_VTNR` set to match the server's. If `$XDG_RUNTIME_DIR` is unset the socket will be `/tmp/way-displays.${XDG_VTNR}.sock`.
 
-Clients send an [!!ipc_request](./YAML Syntax.md#ipc_request) and will receive a sequence of [!!ipc_response](./YAML Syntax.md#ipc_response) until the operation is complete and the socket closed.
+Clients send an [!!ipc_request](./YAML-Syntax#ipc_request) and will receive a sequence of [!!ipc_response](./YAML-Syntax#ipc_response) until the operation is complete and the socket closed.
 
 # Response
 
@@ -10,19 +10,19 @@ Clients send an [!!ipc_request](./YAML Syntax.md#ipc_request) and will receive a
 
 [CFG](./YAML-Syntax#cfg) contains the active configuration.
 
-`MESSAGES` contains human readable messages by [!!log_threshold](./YAML Syntax#log_threshold) as written by the server. These are intended to be streamed to the user.
+`MESSAGES` contains human readable messages by [!!log_threshold](./YAML-Syntax#log_threshold) as written by the server. These are intended to be streamed to the user.
 
 `DONE` will be set when the operation is complete.
 
-[RC](./YAML Syntax#cfg) 0 until `DONE`.
+[RC](./YAML-Syntax#cfg) 0 until `DONE`.
 
 # Request
 
-An [!!ipc_request](./YAML Syntax#ipc_request) must contain one [COMMAND](./YAML Syntax#ipc_command).
+An [!!ipc_request](./YAML-Syntax#ipc_request) must contain one [COMMAND](./YAML-Syntax#ipc_command).
 
 ## GET
 
-Retrieve [CFG](./YAML Syntax#cfg) and [STATE](./YAML Syntax#state)
+Retrieve [CFG](./YAML-Syntax#cfg) and [STATE](./YAML-Syntax#state)
 
 ```yaml
 OP: GET
@@ -42,7 +42,7 @@ OP: CFG_WRITE
 
 Mutate multiple configuration values.
 
-[CFG](./YAML Syntax#cfg) containing only the desired elements to change e.g.:
+[CFG](./YAML-Syntax#cfg) containing only the desired elements to change e.g.:
 
 ```yaml
 OP: CFG_SET
@@ -57,13 +57,13 @@ CFG:
 
 Remove multiple configuration values.
 
-Only these [CFG](./YAML Syntax#cfg) elements that may be deleted:
+Only these [CFG](./YAML-Syntax#cfg) elements that may be deleted:
 - `SCALE`
 - `MODE`
 - `DISABLED`
 - `VRR_OFF`
 
-[CFG](./YAML Syntax#cfg) containing only the desired elements to delete e.g.:
+[CFG](./YAML-Syntax#cfg) containing only the desired elements to delete e.g.:
 
 ```yaml
 OP: CFG_DEL

@@ -23,7 +23,7 @@ See default [cfg.yaml](https://github.com/alex-courtis/way-displays/blob/master/
 
 `cfg.yaml` will be monitored for changes, which will be immediately applied.
 
-See [YAML Syntax](./YAML Syntax.md) for syntax.
+See [YAML Syntax](./YAML-Syntax.md) for syntax.
 
 The file may be specified via the `--config` command line option.
 
