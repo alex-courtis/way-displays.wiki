@@ -22,9 +22,9 @@ Document loosely follow the YAML [failsafe + JSON](https://yaml.org/spec/1.2.2/#
 
 `!!str` : `<GET | CFG_WRITE | CFG_SET | CFG_DEL>`
 
-# !!rc
+## !!rc
 
-See `[ipc.h](../inc/ipc.h)`
+See [ipc.h](https://github.com/alex-courtis/way-displays/blob/master/inc/ipc.h)
 
 0: success
 1: warning

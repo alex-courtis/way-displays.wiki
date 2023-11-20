@@ -6,7 +6,7 @@ Clients send an [!!ipc_request](./YAML-Syntax#ipc_request) and will receive a se
 
 # Response
 
-[STATE](./YAML-Syntax) contains the device states.
+[STATE](./YAML-Syntax#state) contains the device states.
 
 [CFG](./YAML-Syntax#cfg) contains the active configuration.
 
@@ -14,15 +14,15 @@ Clients send an [!!ipc_request](./YAML-Syntax#ipc_request) and will receive a se
 
 `DONE` will be set when the operation is complete.
 
-[RC](./YAML-Syntax#cfg) 0 until `DONE`.
+[RC](./YAML-Syntax#rc) 0 until `DONE`.
 
 # Request
 
-An [!!ipc_request](./YAML-Syntax#ipc_request) must contain one [COMMAND](./YAML-Syntax#ipc_command).
+An [!!ipc_request](./YAML-Syntax#ipc_request) must contain one [OP](./YAML-Syntax#ipc_op).
 
 ## GET
 
-Retrieve [CFG](./YAML-Syntax#cfg) and [STATE](./YAML-Syntax#state)
+Retrieve a fully populated [!!ipc_response](./YAML-Syntax#ipc_response)
 
 ```yaml
 OP: GET
