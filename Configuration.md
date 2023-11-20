@@ -20,9 +20,7 @@ The description does contain information about how it is connected, so don't mat
 
 See default [cfg.yaml](https://github.com/alex-courtis/way-displays/blob/master/cfg.yaml), usually installed at `/etc/way-displays/cfg.yaml`.
 
-`cfg.yaml` will be monitored for changes, which will be immediately applied.
-
-See [YAML Syntax](./YAML-Syntax) for syntax.
+`cfg.yaml` will be monitored for changes, which will be immediately applied. See [YAML Syntax](./YAML-Syntax) for full details.
 
 The file may be specified via the `--config` command line option.
 
