@@ -22,7 +22,7 @@ See default [cfg.yaml](https://github.com/alex-courtis/way-displays/blob/master/
 
 `cfg.yaml` will be monitored for changes, which will be immediately applied.
 
-See [YAML Syntax](./YAML-Syntax.md) for syntax.
+See [YAML Syntax](./YAML-Syntax) for syntax.
 
 The file may be specified via the `--config` command line option.
 
@@ -243,6 +243,12 @@ COMMANDS
      DISABLED <name>
      VRR_OFF <name>
 ```
+
+## Human vs Machine
+
+By default the output will be human readable as per logs.
+
+The `-y` option may be used to print raw output as per [IPC](./IPC)
 
 ## Examples
 
