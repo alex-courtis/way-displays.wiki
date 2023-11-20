@@ -1,6 +1,6 @@
 # Logs Tell You Everything
 
-The logs contain initial state and configuration. Any changes, from any source such as CLI, hotplug, `cfg.yaml` changes etc.
+The logs contain initial state and configuration. All activity is logged from any source: CLI, hotplug, `cfg.yaml` changes etc.
 
 It's best practice to direct logs to a file on startup e.g.
 
