@@ -6,6 +6,8 @@
 
 The following script will test whether auto scaling is enabled and toggle it.
 
+Will be unnecessary following [Feature: toggles](https://github.com/alex-courtis/way-displays/issues/121)
+
 Requires [yq](https://github.com/mikefarah/yq)
 
 ```sh
