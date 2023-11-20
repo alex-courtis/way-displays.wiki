@@ -1,6 +1,5 @@
-# way-displays Configuration
-
 # On Names and Descriptions
+
 You can configure displays by name or description. You can find these by looking at the logs e.g.
 
 ```
@@ -35,7 +34,9 @@ The following are used, in order:
 * `/usr/local/etc/way-displays/cfg.yaml`
 * `/etc/way-displays/cfg.yaml`
 
-## ARRANGE and ALIGN
+## Settings
+
+### ARRANGE and ALIGN
 
 The default is to arrange in a row, aligned at the top of the displays.
 
@@ -57,7 +58,7 @@ ARRANGE: COLUMN
 ALIGN: MIDDLE
 ```
 
-## ORDER
+### ORDER
 
 `ROW` is arranged in order left to right. `COLUMN` is top to bottom. `ORDER` defaults to the order in which displays are discovered.
 
@@ -86,7 +87,7 @@ ORDER:
 ```
 Note that partial matches are not possible in this configuration, and the last displays must be exactly specified.
 
-## SCALING
+### SCALING
 
 Enable scaling, overrides AUTO_SCALE and SCALE
 
@@ -94,7 +95,7 @@ Enable scaling, overrides AUTO_SCALE and SCALE
 SCALING: false
 ```
 
-## AUTO_SCALE
+### AUTO_SCALE
 
 The default is to scale each display by DPI.
 
@@ -104,7 +105,7 @@ This may be disabled and scale 1 will be used, unless a `SCALE` has been specifi
 AUTO_SCALE: false
 ```
 
-## AUTO_SCALE_MIN
+### AUTO_SCALE_MIN
 
 Set minimum value for auto scaling. The default is 1.0.
 
@@ -112,7 +113,7 @@ Set minimum value for auto scaling. The default is 1.0.
 AUTO_SCALE_MIN: 1.0
 ```
 
-## AUTO_SCALE_MAX
+### AUTO_SCALE_MAX
 
 Set maximum value for auto scaling. Ignored if below AUTO_SCALE_MIN.
 
@@ -120,7 +121,7 @@ Set maximum value for auto scaling. Ignored if below AUTO_SCALE_MIN.
 AUTO_SCALE_MAX: 2.5
 ```
 
-## SCALE
+### SCALE
 
 Auto scale may be overridden with custom scales for each display e.g.
 ```yaml
@@ -129,7 +130,7 @@ SCALE:
       SCALE: 1.75
 ```
 
-## MODE
+### MODE
 
 *WARNING:* selecting some modes may result in an unusable (blank screen or powered off) monitor. Try this `WLR_DRM_NO_MODIFIERS=1` [workaround](https://github.com/alex-courtis/way-displays#unusable-displays-following-mode) if you experience problems.
 
@@ -161,7 +162,7 @@ MODE:
       MAX: TRUE
 ```
 
-## TRANSFORM
+### TRANSFORM
 
 Rotate or translate the display.
 `90, `180`, `270`, `FLIPPED`, `FLIPPED-90`, `FLIPPED-180`, `FLIPPED-270`
@@ -173,7 +174,7 @@ TRANSFORM:
       TRANSFORM: FLIPPED-90
 ```
 
-## VRR_OFF
+### VRR_OFF
 
 Adaptive sync is enabled by default. Disable it per display.
 
@@ -183,18 +184,18 @@ VRR_OFF:
     - '!.*my monitor.*'
 ```
 
-## LAPTOP_DISPLAY_PREFIX
+### LAPTOP_DISPLAY_PREFIX
 
 Laptop displays usually start with `eDP` e.g. `eDP-1`. This may be overridden if your laptop is different e.g.:
 ```yaml
 LAPTOP_DISPLAY_PREFIX: 'eDPP'
 ```
 
-## MAX_PREFERRED_REFRESH (deprecated)
+### MAX_PREFERRED_REFRESH (deprecated)
 
 Use `MODE`, specifying the preferred resolution.
 
-## DISABLED
+### DISABLED
 
 Disable the specified displays.
 
