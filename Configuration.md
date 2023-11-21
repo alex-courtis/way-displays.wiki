@@ -163,7 +163,7 @@ MODE:
 ### TRANSFORM
 
 Rotate or translate the display.
-`90, `180`, `270`, `FLIPPED`, `FLIPPED-90`, `FLIPPED-180`, `FLIPPED-270`
+`90`, `180`, `270`, `FLIPPED`, `FLIPPED-90`, `FLIPPED-180`, `FLIPPED-270`
 
 e.g.
 ```yaml
