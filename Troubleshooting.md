@@ -34,15 +34,28 @@ One or many displays may be rendered unusable after setting a `MODE`. This has o
 
 It may be possible to work around this by setting `WLR_DRM_NO_MODIFIERS=1`. See [wlroots documentation](https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/master/docs/env_vars.md) for details.
 
-You can set it when directly starting sway e.g.
+### Directly
+
+You can set it when directly starting your compositor e.g.
 ```shell
-WLR_DRM_NO_MODIFIERS=1 sway ...
+WLR_DRM_NO_MODIFIERS=1 river ...
 ```
 
-If you use a display manager, you will need to export it from your non-login shell environment e.g. `.zshenv`.
+### Display Manager
+
+If you use a display manager, you will need to export it from your non-login shell environment e.g. `.zshenv`
 ```shell
 export WLR_DRM_NO_MODIFIERS=1
 ```
+
+### systemd Service
+
+Set the variable directly in the appropriate environment file e.g. `~/.config/sway/env`
+```shell
+WLR_DRM_NO_MODIFIERS=1
+```
+
+See (unofficial) [sway documentation](https://github.com/swaywm/sway/wiki/Systemd-integration#running-sway-itself-as-a---user-service) for more information about using sway as a systemd user service.
 
 ## Scaling Breaks X11 Games
 
