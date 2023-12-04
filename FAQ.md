@@ -12,3 +12,9 @@ When using a display scale that is not a whole number, the result will not be a 
 
 To ameliorate this, we always round our scale to a multiple of one eighth. This results in a nice round binary number, which minimises some of the rounding and results in a smoother image. If you're interested, our rounded scale is a [wl_fixed_t](https://wayland.freedesktop.org/docs/html/apb.html).
 
+# My Display Doesn't Support VRR
+You can remove the annoying `HDMI-A-1: Cannot enable VRR, display or compositor may not support it.` messages by disabling VRR for the display.
+
+Add your display to [VRR_OFF](Configuration#vrr_off)
+
+This will also result in a slightly faster startup.
