@@ -1,5 +1,59 @@
 # Using Rofi As A Menu
 
+[@jeadorf](https://github.com/jeadorf)
+
+I'm using [rofi](https://github.com/davatorium/rofi) [(wiki)](https://wiki.archlinux.org/title/rofi), together with a customized rust program driving the interactive menu, displayed by rofi.
+
+![rofi example](https://private-user-images.githubusercontent.com/2495626/284070629-4ba9ce76-d58a-4ce0-8170-ba136fe4a683.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTEiLCJleHAiOjE3MDI4NjAyNDUsIm5iZiI6MTcwMjg1OTk0NSwicGF0aCI6Ii8yNDk1NjI2LzI4NDA3MDYyOS00YmE5Y2U3Ni1kNThhLTRjZTAtODE3MC1iYTEzNmZlNGE2ODMucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQUlXTkpZQVg0Q1NWRUg1M0ElMkYyMDIzMTIxOCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyMzEyMThUMDAzOTA1WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OTEwN2M1YWVjNTc4ZTYwNWUxMjk4MzU3NDhmMDgwODA5MDY2MGI3ZTZkZTk5NzI1NTA0ZmIyZmJlMzg1N2E3NSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.wKoBMuUGs-qHdeRODCOhKLfcXuitYSmWSXoPsvclAic)
+
+
+* I wrote this script using the example from [i3_switch_workspace.sh](https://github.com/davatorium/rofi-scripts/blob/master/i3_switch_workspace.sh)
+* It is relatively straight-forward to include other shortcuts to configure the display
+* rofi has various themes, I included a screenshot of the default theme
+
+```sh
+#/bin/sh
+
+# Configure names of external and internal displays
+EXTERNAL="HDMI-A-1"
+INTERNAL="eDP-1"
+
+function show() {
+  way-displays --delete DISABLED "$1" > /dev/null
+}
+
+function hide() {
+  way-displays -s DISABLED "$1" > /dev/null
+}
+
+OPT_INTERNAL="Internal display"
+OPT_EXTERNAL="External display"
+OPT_BOTH="Both displays"
+
+function menu() {
+  echo "${OPT_INTERNAL}"
+  echo "${OPT_EXTERNAL}"
+  echo "${OPT_BOTH}"
+}
+
+OPTION=$( (menu)  | rofi -dmenu -p "Configure displays")
+
+# Invoke way-displays. Only hide a display if showing the other display
+# succeeded. This reduces the chances to end up with both displays turned off,
+# which is typically rather inconvenient.
+if [ "${OPTION}" == "${OPT_INTERNAL}" ]
+then
+  show "${INTERNAL}" && hide "${EXTERNAL}"
+elif [ "${OPTION}" == "${OPT_EXTERNAL}" ]
+then
+  show "${EXTERNAL}" && hide "${INTERNAL}"
+elif [ "${OPTION}" == "${OPT_BOTH}" ]
+then
+  show "${EXTERNAL}"
+  show "${INTERNAL}"
+fi
+```
+
 # Toggle Auto Scaling Via CLI
 
 [@alex-courtis](https://github.com/alex-courtis)
@@ -28,4 +82,3 @@ fi
 # execute
 way-displays -s AUTO_SCALE "${NEW_STATE}"
 ```
-
