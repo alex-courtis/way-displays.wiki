@@ -8,7 +8,11 @@ It's best practice to direct logs to a file on startup e.g.
 way-displays > /tmp/way-displays.${XDG_VTNR}.${USER}.log 2>&1
 ```
 
-Please attach logs when raising an issue.
+Please attach logs with debug enabled when raising an issue:
+
+```sh
+way-displays --log-threshold debug
+```
 
 # Known Issues with Workarounds
 
