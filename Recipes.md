@@ -60,7 +60,9 @@ fi
 
 [Gamescope](https://wiki.archlinux.org/title/Gamescope) can be used to start an Xwayland session for an individual application, which will be rendered at 1:1 pixels.
 
-The following wrapper script may be used to launch an X11 application at the first display's native resolution:
+The following wrapper script may be used to launch an X11 application at the first display's native resolution.
+
+Requires [yq](https://github.com/mikefarah/yq)
 
 ```sh
 #!/bin/bash
