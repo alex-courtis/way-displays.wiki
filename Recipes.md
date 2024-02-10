@@ -74,6 +74,8 @@ if ! VARS="$(way-displays -y -g | yq '.STATE.HEADS[0] | "NAME=\"" + .NAME + "\" 
 	exit 1
 fi
 
+eval "${VARS}"
+
 echo "name:   ${NAME}"
 echo "desc:   ${DESCRIPTION}"
 echo "width:  ${WIDTH}"
