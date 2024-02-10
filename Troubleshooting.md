@@ -60,10 +60,3 @@ WLR_DRM_NO_MODIFIERS=1
 ```
 
 See (unofficial) [sway documentation](https://github.com/swaywm/sway/wiki/Systemd-integration#running-sway-itself-as-a---user-service) for more information about using sway as a systemd user service.
-
-## Scaling Breaks X11 Games
-
-When a display is scaled (X11) linux games will render at the display's scaled resolution, rather than the monitor's native resolution. There is [work underway](https://gitlab.freedesktop.org/wlroots/wlroots/-/issues/2125) to fix this.
-
-In the meantime, you may temporarily disable scaling via `way-displays -s SCALING off`
-
