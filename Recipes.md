@@ -90,7 +90,7 @@ gamescope \
 	"${@}"
 ```
 
-`--fullscreen` may be passed however must be avoided in the event of "source rectangle out of buffer bounds", "source rectangle out of buffer bounds" failures.
+Omit `-output-width` `-height` in the event of "source rectangle out of buffer bounds" and repeated "source rectangle out of buffer bounds" failures.
 
 ## Examples
 
