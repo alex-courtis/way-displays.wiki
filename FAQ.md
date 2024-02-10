@@ -18,3 +18,9 @@ You can remove the annoying `HDMI-A-1: Cannot enable VRR, display or compositor 
 Add your display to [VRR_OFF](Configuration#vrr_off)
 
 This will also result in a slightly faster startup.
+
+# X11 Applications And Games Are Blurry
+
+XWayland applications are rendered at logical size and then scaled. This is [blocked on wlroots support](https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/2064)
+
+Workaround: use [Gamescope](https://wiki.archlinux.org/title/Gamescope) to launch applications which will render "native pixels". You can run Steam with gamescope `--steam` or individual games.
