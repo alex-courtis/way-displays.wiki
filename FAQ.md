@@ -25,4 +25,5 @@ XWayland applications are rendered at logical size and then scaled. This is [blo
 
 Workarounds:
 * Temporarily disable scaling via `way-displays -s SCALING off`
-* Use [Gamescope](https://wiki.archlinux.org/title/Gamescope) to launch applications which will render "native pixels". You can run Steam with gamescope `--steam` or individual games.
+* [Using Gamescope To Fix X11 Applications and Games](./Recipes#Using_Gamescope_For_X11_Applications_and_Games)
+

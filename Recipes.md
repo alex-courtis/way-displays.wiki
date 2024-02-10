@@ -54,6 +54,74 @@ then
 fi
 ```
 
+# Using Gamescope For X11 Applications and Games
+
+[X11 Applications And Games Are Blurry](./FAQ#X11_Applications_And_Games_Are_Blurry)
+
+[Gamescope](https://wiki.archlinux.org/title/Gamescope) can be used to start an Xwayland session for an individual application, which will be rendered at 1:1 pixels.
+
+The following wrapper script may be used to launch an X11 application at the first display's native resolution:
+
+```sh
+#!/bin/bash
+
+set -o pipefail
+
+# fetch the first display
+if ! VARS="$(way-displays -y -g | yq '.STATE.HEADS[0] | "NAME=\"" + .NAME + "\" DESCRIPTION=\"" + .DESCRIPTION + "\" WIDTH=" + .CURRENT.MODE.WIDTH + " HEIGHT=" + .CURRENT.MODE.HEIGHT')"; then
+	exit 1
+fi
+
+echo "name:   ${NAME}"
+echo "desc:   ${DESCRIPTION}"
+echo "width:  ${WIDTH}"
+echo "height: ${HEIGHT}"
+
+# launch arguments with gamescope
+gamescope \
+	--prefer-output "${NAME}" \
+	--output-width "${WIDTH}" --output-height "${HEIGHT}" \
+	--nested-width "${WIDTH}" --nested-height "${HEIGHT}" \
+	--adaptive-sync \
+	"${@}"
+```
+
+`--fullscreen` may be passed however must be avoided in the event of "source rectangle out of buffer bounds", "source rectangle out of buffer bounds" failures.
+
+## Examples
+
+### glxgears
+
+`gamescope-run-native -- glxgears -fullscreen`
+
+### Steam And Games It Launches
+
+`gamescope-run-native --steam -- steam`
+
+### Individual Steam Game With Mangohud
+
+Launch Options Command: `mangohud gamescope-run-native --fullscreen -- %command%`
+
+## Steam Deck
+
+For reference, the steam deck uses the following to launch steam:
+```sh
+gamescope \
+	--generate-drm-mode fixed \
+	--xwayland-count 2 \
+	-w 1280 -h 800 \
+	--default-touch-mode 4 \
+	--hide-cursor-delay 3000 \
+	--max-scale 2 \
+	--fade-out-duration 200 \
+	-e \
+	-R /run/user/1000/gamescope.1zn7D7r/startup.socket \
+	-T /run/user/1000/gamescope.1zn7D7r/stats.pipe \
+	-O *,eDP-1 \
+	--cursor-hotspot 5,3 \
+	--cursor /usr/share/steamos/steamos-cursor.png
+```
+
 # Toggle Auto Scaling Via CLI
 
 [@alex-courtis](https://github.com/alex-courtis)
