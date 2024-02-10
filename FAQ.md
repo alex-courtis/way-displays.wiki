@@ -25,5 +25,5 @@ XWayland applications are rendered at logical size and then scaled. This is [blo
 
 Workarounds:
 * Temporarily disable scaling via `way-displays -s SCALING off`
-* [Using Gamescope To Fix X11 Applications and Games](./Recipes#Using_Gamescope_For_X11_Applications_and_Games)
+* [Using Gamescope To Fix X11 Applications and Games](./Recipes#using-gamescope-for-x11-applications-and-games)
 
