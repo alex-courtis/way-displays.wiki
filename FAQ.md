@@ -23,4 +23,6 @@ This will also result in a slightly faster startup.
 
 XWayland applications are rendered at logical size and then scaled. This is [blocked on wlroots support](https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/2064)
 
-Workaround: use [Gamescope](https://wiki.archlinux.org/title/Gamescope) to launch applications which will render "native pixels". You can run Steam with gamescope `--steam` or individual games.
+Workarounds:
+* Temporarily disable scaling via `way-displays -s SCALING off`
+* Use [Gamescope](https://wiki.archlinux.org/title/Gamescope) to launch applications which will render "native pixels". You can run Steam with gamescope `--steam` or individual games.
