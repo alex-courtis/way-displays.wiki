@@ -60,9 +60,11 @@ fi
 
 [Gamescope](https://wiki.archlinux.org/title/Gamescope) can be used to start an Xwayland session for an individual application, which will be rendered at 1:1 pixels.
 
-The following wrapper script may be used to launch an X11 application at the first display's native resolution.
+This wrapper may be used to launch an X11 application at the first display's native resolution. Requires [yq](https://github.com/mikefarah/yq).
 
-Requires [yq](https://github.com/mikefarah/yq)
+<details>
+
+<summary>script:  gamescope-run-native</summary>
 
 ```sh
 #!/bin/bash
@@ -74,12 +76,9 @@ if ! VARS="$(way-displays -y -g | yq '.STATE.HEADS[0] | "NAME=\"" + .NAME + "\" 
 	exit 1
 fi
 
+# extract info
 eval "${VARS}"
-
-echo "name:   ${NAME}"
-echo "desc:   ${DESCRIPTION}"
-echo "width:  ${WIDTH}"
-echo "height: ${HEIGHT}"
+printf "name:   %s\ndesc:   %s\nwidth:  %d\nheight: %d\n" "${NAME}" "${DESCRIPTION}" "${WIDTH}" "${HEIGHT}"
 
 # launch arguments with gamescope
 gamescope \
@@ -90,7 +89,9 @@ gamescope \
 	"${@}"
 ```
 
-Omit `-output-width` `-height` in the event of "source rectangle out of buffer bounds" and repeated "source rectangle out of buffer bounds" failures.
+</details>
+
+Omit `-output-width` and `--output-height` in the event of "source rectangle out of buffer bounds" and repeated "source rectangle out of buffer bounds" failures.
 
 ## Examples
 
@@ -100,7 +101,9 @@ Omit `-output-width` `-height` in the event of "source rectangle out of buffer b
 
 ### Steam And Games It Launches
 
-`gamescope-run-native --steam -- steam`
+Using 2 xwayland instances allows the steam window itself to be resized.
+
+`gamescope-run-native --xwayland-count 2 --steam -- steam`
 
 ### Individual Steam Game With Mangohud
 
@@ -109,6 +112,11 @@ Launch Options Command: `mangohud gamescope-run-native --fullscreen -- %command%
 ## Steam Deck
 
 For reference, the steam deck uses the following to launch steam:
+
+<details>
+
+<summary>ps</summary>
+
 ```sh
 gamescope \
 	--generate-drm-mode fixed \
@@ -126,15 +134,19 @@ gamescope \
 	--cursor /usr/share/steamos/steamos-cursor.png
 ```
 
+</details>
+
 # Toggle Auto Scaling Via CLI
 
 [@alex-courtis](https://github.com/alex-courtis)
 
-The following script will test whether auto scaling is enabled and toggle it.
+The following script will test whether auto scaling is enabled and toggle it. Requires [yq](https://github.com/mikefarah/yq).
 
 Will be unnecessary following [Feature: toggles](https://github.com/alex-courtis/way-displays/issues/121)
 
-Requires [yq](https://github.com/mikefarah/yq)
+<details>
+
+<summary>script:  toggle-scaling</summary>
 
 ```sh
 #!/bin/sh
@@ -154,3 +166,5 @@ fi
 # execute
 way-displays -s AUTO_SCALE "${NEW_STATE}"
 ```
+
+</details>
