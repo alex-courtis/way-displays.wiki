@@ -93,6 +93,8 @@ gamescope \
 
 Omit `-output-width` and `--output-height` in the event of "source rectangle out of buffer bounds" and repeated "source rectangle out of buffer bounds" failures.
 
+Adaptive sync may not function unless running gamescope as a tty session: https://github.com/ValveSoftware/gamescope/issues/975
+
 ## Examples
 
 ### glxgears
