@@ -203,6 +203,27 @@ DISABLED:
   - 'HDMI-1'
 ```
 
+### CHANGE_SUCCESS_CMD
+
+Sets a `/bin/sh` command to be executed when display configurations are successfully changed.
+
+NOTE: Depending on your compositor this could get executed multiple times when a change happens. Especially likely on a (dis-)connect.
+
+Separate commands with a `;` e.g.
+
+```yaml
+CHANGE_SUCCESS_CMD: 'bell ; notify-send way-displays "Monitor changed"'
+```
+
+A multiline literal YAML string may be used without the `;` separators e.g.
+
+```yaml
+CHANGE_SUCCESS_CMD: |
+  notify-send way-displays "foo"
+  bell
+  notify-send way-displays "bar"
+```
+
 # Command Line
 
 Manages the server. The active configuration and display state may be inspected, and the configuration modified.
@@ -234,12 +255,14 @@ COMMANDS
      TRANSFORM <name> <90|180|270|flipped|flipped-90|flipped-180|flipped-270>
      DISABLED <name>
      VRR_OFF <name>
+     CHANGE_SUCCESS_CMD <shell command>
   -d, --d[elete]  remove
      SCALE <name>
      MODE <name>
      TRANSFORM <name>
      DISABLED <name>
      VRR_OFF <name>
+     CHANGE_SUCCESS_CMD <shell command>
 ```
 
 ## Human vs Machine

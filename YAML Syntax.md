@@ -70,6 +70,7 @@ VRR_OFF: !!seq
   - !!str
 DISABLED: !!seq
   - !!str
+CHANGE_SUCCESS_CMD: !!str
 LOG_THRESHOLD: !!log_threshold
 LAPTOP_DISPLAY_PREFIX: !!str
 ```
