@@ -1,3 +1,13 @@
+# Can I Make Changes While way-displays Is Running?
+
+Yes! You can make immedatie changes by:
+
+Changing your `cfg.yaml` and writing it. See [Configuration: cfg.yaml](./Configuration#cfgyaml)
+
+or
+
+Using `way-displays --set` and `--delete` commands. See [Configuration: cfg.yaml](./Configuration#command-line) for syntax and examples.
+
 # What Is Preferred Mode?
 
 Displays advertise their available modes when plugged in. Some displays specify a mode as "preferred".
