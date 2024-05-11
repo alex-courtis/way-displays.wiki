@@ -153,20 +153,14 @@ Will be unnecessary following [Feature: toggles](https://github.com/alex-courtis
 ```sh
 #!/bin/sh
 
-# is auto scale enabled?
-way-displays -y -g | \
-	yq -e "select(.CFG.AUTO_SCALE)" \
-	> /dev/null 2>&1
+# test AUTO_SCALE is enabled
+AUTO_SCALE_QUERY='select(.CFG.AUTO_SCALE)'
 
-# RC 0 indicates true
-if [ ${?} -eq 0 ]; then
-	NEW_STATE="OFF"
+if way-displays -y -g | yq -e "${AUTO_SCALE_QUERY}" > /dev/null 2>&1; then
+	way-displays -s AUTO_SCALE OFF
 else
-	NEW_STATE="ON"
+	way-displays -s AUTO_SCALE ON
 fi
-
-# execute
-way-displays -s AUTO_SCALE "${NEW_STATE}"
 ```
 
 </details>
@@ -186,12 +180,15 @@ Will be unnecessary following [Feature: toggles](https://github.com/alex-courtis
 ```sh
 #!/bin/sh
 
+# test specific display enabled
 ENABLED_QUERY='.STATE.HEADS[] | select(.DESCRIPTION == "*LG Display 0x05EF*" and .CURRENT.ENABLED)'
 
-if ! way-displays -y -g | yq -e "${ENABLED_QUERY}" > /dev/null 2>&1; then
-	way-displays -d DISABLED "LG Display 0x05EF"
-else
+if way-displays -y -g | yq -e "${ENABLED_QUERY}" > /dev/null 2>&1; then
+	# add to the disabled list
 	way-displays -s DISABLED "LG Display 0x05EF"
+else
+	# remove from the disabled list
+	way-displays -d DISABLED "LG Display 0x05EF"
 fi
 ```
 
