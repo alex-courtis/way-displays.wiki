@@ -297,6 +297,22 @@ way-displays -s ORDER HDMI-1 "monitor maker ABC model XYZ" eDP-1
 way-displays -s SCALE "eDP-1" 3
 ```
 
+### Disable a display
+
+Add a display to the DISABLED list:
+
+```sh
+way-displays -s DISABLED "monitor maker ABC model XYZ"
+```
+
+### Enable a display
+
+Remove a display from the DISABLED list:
+
+```sh
+way-displays -d DISABLED "monitor maker ABC model XYZ"
+```
+
 ### Use 3840x2160@24Hz
 
 ```sh
