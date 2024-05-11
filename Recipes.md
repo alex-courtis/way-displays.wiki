@@ -170,3 +170,29 @@ way-displays -s AUTO_SCALE "${NEW_STATE}"
 ```
 
 </details>
+
+# Toggle DISABLE Via CLI
+
+[@alex-courtis](https://github.com/alex-courtis)
+
+The following script will toggle disabling a display. Requires [yq](https://github.com/mikefarah/yq).
+
+Will be unnecessary following [Feature: toggles](https://github.com/alex-courtis/way-displays/issues/121)
+
+<details>
+
+<summary>script:  toggle-disabled</summary>
+
+```sh
+#!/bin/sh
+
+ENABLED_QUERY='.STATE.HEADS[] | select(.DESCRIPTION == "*LG Display 0x05EF*" and .CURRENT.ENABLED)'
+
+if ! way-displays -y -g | yq -e "${ENABLED_QUERY}" > /dev/null 2>&1; then
+	way-displays -d DISABLED "LG Display 0x05EF"
+else
+	way-displays -s DISABLED "LG Display 0x05EF"
+fi
+```
+
+</details>
