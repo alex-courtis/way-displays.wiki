@@ -12,7 +12,7 @@ I'm using [rofi](https://github.com/davatorium/rofi) [(wiki)](https://wiki.archl
 * rofi has various themes, I included a screenshot of the default theme
 
 ```sh
-#/bin/sh
+#!/bin/sh
 
 # Configure names of external and internal displays
 EXTERNAL="HDMI-A-1"
