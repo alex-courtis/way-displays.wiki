@@ -37,3 +37,10 @@ Workarounds:
 * Temporarily disable scaling via `way-displays -s SCALING off`
 * [Using Gamescope To Fix X11 Applications and Games](./Recipes#using-gamescope-for-x11-applications-and-games)
 
+# Can I use way-displays with [Hpyrland](https://hyprland.org/)?
+
+[Hpyrland](https://hyprland.org/) already provides all way-displays functionality.
+
+You can, however you may experience issues:
+* way-displays scale will be continually overwritten
+* Message spam due to delayed updates following changes
