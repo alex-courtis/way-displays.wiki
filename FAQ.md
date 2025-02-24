@@ -42,5 +42,7 @@ Workarounds:
 [Hpyrland](https://hyprland.org/) already provides all way-displays functionality.
 
 You can, however you may experience issues:
-* way-displays scale will be continually overwritten
+* way-displays scale will be continually overwritten resulting in contention and high CPU usage
+  * set `debug:disable_scale_checks = true` in your `hyprland.conf` to avoid this
 * Message spam due to delayed updates following changes
+
