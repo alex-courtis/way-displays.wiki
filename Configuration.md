@@ -203,25 +203,40 @@ DISABLED:
   - 'HDMI-1'
 ```
 
-### CHANGE_SUCCESS_CMD
+### CALLBACK_CMD
 
-Sets a `/bin/sh` command to be executed when display configurations are successfully changed.
+Sets a `/bin/sh` command to be executed following most events.
+
+Obeys `LOG_THRESHOLD`
 
 NOTE: Depending on your compositor this could get executed multiple times when a change happens. Especially likely on a (dis-)connect.
 
-Separate commands with a `;` e.g.
+Environment variables:
+- `${CALLBACK_MSG}` contains a human readable message
+- `${CALLBACK_LEVEL}` one of `FATAL` `ERROR` `WARNING` `INFO`
 
+Default:
 ```yaml
-CHANGE_SUCCESS_CMD: 'bell ; notify-send way-displays "Monitor changed"'
+CALLBACK_CMD: notify-send "way-displays ${CALLBACK_LEVEL}" "${CALLBACK_MSG}"
 ```
 
 A multiline literal YAML string may be used without the `;` separators e.g.
-
 ```yaml
-CHANGE_SUCCESS_CMD: |
+CALLBACK_CMD: |
   notify-send way-displays "foo"
   bell
   notify-send way-displays "bar"
+```
+
+### LOG_THRESHOLD
+
+One of `FATAL` `ERROR` `WARNING` `INFO` `DEBUG`
+
+Sets the threshold for log output as well as callbacks.
+
+Default:
+```yaml
+LOG_THRESHOLD: INFO
 ```
 
 # Command Line
@@ -255,14 +270,14 @@ COMMANDS
      TRANSFORM <name> <90|180|270|flipped|flipped-90|flipped-180|flipped-270>
      DISABLED <name>
      VRR_OFF <name>
-     CHANGE_SUCCESS_CMD <shell command>
+     CALLBACK_CMD <shell command>
   -d, --d[elete]  remove
      SCALE <name>
      MODE <name>
      TRANSFORM <name>
      DISABLED <name>
      VRR_OFF <name>
-     CHANGE_SUCCESS_CMD <shell command>
+     CALLBACK_CMD <shell command>
 ```
 
 ## Human vs Machine

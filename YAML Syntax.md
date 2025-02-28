@@ -12,7 +12,7 @@ Document loosely follow the YAML [failsafe + JSON](https://yaml.org/spec/1.2.2/#
 
 ## !!log_threshold
 
-`!!str` : `<ERROR | WARNING | INFO | DEBUG>`
+`!!str` : `<FATAL | ERROR | WARNING | INFO | DEBUG>`
 
 ## !!transform
 
@@ -70,7 +70,7 @@ VRR_OFF: !!seq
   - !!str
 DISABLED: !!seq
   - !!str
-CHANGE_SUCCESS_CMD: !!str
+CALLBACK_CMD: !!str
 LOG_THRESHOLD: !!log_threshold
 LAPTOP_DISPLAY_PREFIX: !!str
 ```
