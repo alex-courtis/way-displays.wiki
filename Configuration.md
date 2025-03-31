@@ -273,6 +273,11 @@ COMMANDS
      DISABLED <name>
      VRR_OFF <name>
      CALLBACK_CMD <shell command>
+  -t, --t[toggle] toggle parameter
+     SCALING
+     AUTO_SCALE
+     DISABLED <name>
+     VRR_OFF <name>
   -d, --d[elete]  remove
      SCALE <name>
      MODE <name>
@@ -312,6 +317,12 @@ way-displays -s ORDER HDMI-1 "monitor maker ABC model XYZ" eDP-1
 
 ```sh
 way-displays -s SCALE "eDP-1" 3
+```
+
+### Toggle Scaling
+
+```sh
+way-displays --toggle SCALING
 ```
 
 ### Disable a display
