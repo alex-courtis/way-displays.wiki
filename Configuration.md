@@ -1,6 +1,8 @@
 # On Names and Descriptions
 
-You can configure displays by name or description. You can find these by looking at the logs e.g.
+Displays are matched by name or description with precedence: exact, regex, fuzzy
+
+You can identify them via logs e.g.
 
 ```
 DP-3 Arrived:
@@ -8,13 +10,13 @@ DP-3 Arrived:
     desc:     'Unknown Monitor Maker ABC123 (DP-3 via HDMI)'
 ```
 
-It is recommended to use the description rather than the name, as the name may change over time and will most likely be different on different PCs.
+It is recommended to use the description rather than the nondeterministic name.
 
-Any item prefixed with a `!` will be interpreted as extended POSIX regex e.g. `'!^DP-.*'`. Regex strings **must** be single quoted.
+Avoid using 'DP-1' as that will also match 'eDP-1'
 
-Using a regex is preferred, however partial string matches of at least 3 characters may be used.
+Any item prefixed with a ! will be interpreted as extended POSIX regex e.g. '!^DP-1'. Regex strings must be single quoted.
 
-The description does contain information about how it is connected, so don't match that. In the above example, you could use `!.*Monitor Maker ABC123.*` or `Monitor Maker ABC123`.
+Using a regex is preferred, however fuzzy case insensitive string matches of at least 3 characters may be used.
 
 # cfg.yaml
 
@@ -60,23 +62,18 @@ ALIGN: MIDDLE
 
 ### ORDER
 
-`ROW` is arranged in order left to right. `COLUMN` is top to bottom. `ORDER` defaults to the order in which displays are discovered.
+The default ORDER is simply the order in which the displays are discovered. This is nondeterministic.
 
-Define your own e.g.:
+You are encouraged to explicitly define your order. e.g.
+
 ```yaml
 ORDER:
-    - 'DP-2'
-    - 'Monitor Maker ABC123'
-    - '!^my_regex_here[0-9]+'
+  - '!^DP-1'
+  - 'Monitor Maker ABC123'
+  - 'HDMI-1'
 ```
 
 Regexes are encouraged, allowing for one to easily create generic rules e.g. `'!^DP-'`, which will often be sufficient to put external monitors at the top of a column.
-
-Three passes will be made over ORDER to match displays:
-1. Exact match
-1. Regex match
-1. Partial match
-Remaining displays will be used in their discovered order.
 
 Some displays may be ordered last, by using a "catchall" regex e.g.
 ```yaml
