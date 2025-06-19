@@ -39,10 +39,10 @@ Workarounds:
 
 # Can I use way-displays with [Hpyrland](https://hyprland.org/)?
 
-[Hpyrland](https://hyprland.org/) already provides all way-displays functionality.
+[Hpyrland](https://hyprland.org/) already provides all the features of `way-displays`. It may function, however it is explicitly not supported and you will likely experience problems. Please do not raise issues.
 
-You can, however you may experience issues:
+Known issues:
 * way-displays scale will be continually overwritten resulting in contention and high CPU usage
   * set `debug:disable_scale_checks = true` in your `hyprland.conf` to avoid this
 * Message spam due to delayed updates following changes
-
+* Hard crash: double free or corruption on zombie virtual displays, notably grimblast, see [#209](https://github.com/alex-courtis/way-displays/issues/209)
