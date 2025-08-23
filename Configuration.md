@@ -202,6 +202,24 @@ DISABLED:
   - 'HDMI-1'
 ```
 
+#### CONDITIONAL DISABLING
+
+Conditional disabling of specified displays. (since `1.14.0`)
+
+```yaml
+DISABLED:
+  - NAME_DESC: 'eDP-1'
+    IF:
+      - PLUGGED: ['HDMI-A-1', '!^DP-2']
+  - NAME_DESC: 'Monitor maker ABC123'
+    IF:
+      - UNPLUGGED: ['!^DP-1']
+```
+
+Each entry in the `DISABLED` list is evaluated independently. Each entry in the `IF` list of criteria is applied in OR fashion. All entries in each of the criteria's `PLUGGED`/`UNPLUGGED` list is evaluated as AND.
+
+In the example above: `eDP-1` is disabled when both `HDMI-A-1` and `!^DP-2` criteria are satisfied by plugged in displays. Additionally, `Monitor maker ABC123` will be disabled if `!^DP-1` criteria is not satisfied by any connected displays.
+
 ### CALLBACK_CMD
 
 Sets a `/bin/sh` command to be executed following most events.
