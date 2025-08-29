@@ -8,11 +8,9 @@ You can identify them via logs e.g.
 DP-3 Arrived:
     name:     'DP-3'
     desc:     'Unknown Monitor Maker ABC123 (DP-3 via HDMI)'
-```
 
 It is recommended to use the description rather than the nondeterministic name.
-
-Avoid using 'DP-1' as that will also match 'eDP-1'
+```
 
 Any item prefixed with a ! will be interpreted as extended POSIX regex e.g. '!^DP-1'. Regex strings must be single quoted.
 
