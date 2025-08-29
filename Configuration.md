@@ -18,6 +18,8 @@ Any item prefixed with a ! will be interpreted as extended POSIX regex e.g. '!^D
 
 Using a regex is preferred, however fuzzy case insensitive string matches of at least 3 characters may be used.
 
+`DP-1` will match eDP-1 and DP-1. Consider using regex `'!^DP-1$'` to exactly match.
+
 # cfg.yaml
 
 See default [cfg.yaml](https://github.com/alex-courtis/way-displays/blob/master/examples/cfg.yaml), usually installed at `/etc/way-displays/cfg.yaml`.
