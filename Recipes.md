@@ -56,6 +56,9 @@ fi
 
 # Using Gamescope For X11 Applications and Games
 
+> [!IMPORTANT]
+> Gamescope is evolving at rapid pace. The following was gathered ~2024 02 and may be very out of date.
+
 [X11 Applications And Games Are Blurry](./FAQ#x11-applications-and-games-are-blurry)
 
 [Gamescope](https://wiki.archlinux.org/title/Gamescope) can be used to start an Xwayland session for an individual application, which will be rendered at 1:1 pixels.
