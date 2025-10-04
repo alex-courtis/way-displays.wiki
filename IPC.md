@@ -62,25 +62,39 @@ CFG:
 Remove multiple configuration values.
 
 Only these `CFG` elements that may be deleted:
-- `SCALE`
 - `MODE`
+- `TRANSFORM`
+- `SCALE`
 - `DISABLED`
 - `VRR_OFF`
+- `CALLBACK_CMD`
+
+Due to parsing limitations on the server side, a valid dummy value needs to be set for the following, see example for valid dummy values.
+- `MODE`
+- `TRANSFORM`
+- `SCALE`
+- `CALLBACK_CMD`
 
 `CFG` containing only the desired elements to delete e.g.:
 
 ```yaml
 OP: CFG_DEL
 CFG:
-  SCALE:
-    - NAME_DESC: DEF 456
-      SCALE: 1
   MODE:
+    - NAME_DESC: ABC 123
+      MAX: TRUE
+  TRANSFORM:
+    - NAME_DESC: DEF 456
+      TRANSFORM: 90
+  SCALE:
     - NAME_DESC: GHI 789
+      SCALE: 1
   DISABLED:
+    - JKL 012
+    - MNO 345
+  VRR_OFF:
     - PQR 678
-    - STU 901
-    - eDP-1
+  CALLBACK_CMD: ""
 ```
 
 # Examples
