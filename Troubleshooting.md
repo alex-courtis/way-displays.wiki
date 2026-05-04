@@ -8,10 +8,16 @@ It's best practice to direct logs to a file on startup e.g.
 way-displays > /tmp/way-displays.${XDG_VTNR}.${USER}.log 2>&1
 ```
 
-Please enable debug logging when raising an issue:
+Please enable debug logging when raising an issue. This can be accomplished in one of two ways.
 
+either amending your startup command:
 ```sh
 way-displays --log-threshold debug ...
+```
+
+or editing your `cfg.yaml` file:
+```yaml
+LOG_THRESHOLD: DEBUG
 ```
 
 # Known Issues with Workarounds
