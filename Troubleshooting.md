@@ -17,6 +17,17 @@ Alter your startup command:
 WAYLAND_DEBUG=1 way-displays --log-threshold debug ...
 ```
 
+## Compositor and wlroots Logging
+
+In extreme cases it may be necessary to collect debug logs from the compositor and wlroots.
+
+Alter your compositor startup e.g.:
+```sh
+sway -d ...
+
+river -log-level debug ...
+```
+
 # Known Issues with Workarounds
 
 ## Laptop Lid Not Detected - Permission Denied
