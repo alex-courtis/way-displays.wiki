@@ -6,7 +6,7 @@ Changing your `cfg.yaml` and writing it. See [Configuration: cfg.yaml](./Configu
 
 or
 
-Using `way-displays --set`, `--toggle` and `--delete` commands. See [Configuration: cfg.yaml](./Configuration#command-line) for syntax and examples.
+Using `way-displays --set`, `--toggle` and `--delete` commands. See [Configuration: Command Line](./Configuration#command-line) for syntax and examples.
 
 # What Is Preferred Mode?
 
