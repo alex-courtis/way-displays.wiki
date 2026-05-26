@@ -20,7 +20,9 @@ In some cases the preferred mode is a horrid "compatibility" mode e.g. `1024x768
 
 When using a display scale that is not a whole number, the result will not be a pixel perfect rendition of the unscaled content. There are no fractional pixels so there will be rounding and thus some blurring.
 
-To ameliorate this, we always round our scale to a multiple of one eighth. This results in a nice round binary number, which minimises some of the rounding and results in a smoother image. If you're interested, our rounded scale is a [wl_fixed_t](https://wayland.freedesktop.org/docs/html/apb.html).
+[wl_fixed_t](https://wayland.freedesktop.org/docs/html/apb.html), used by the wlr-output-management protocol, uses scales in multiples of 1/256.
+Meanwhile, the fractional-scale-v1 protocol deals with scales in multiples of 1/120, and there are observed differences in behavior between compositors, see #138.
+Thus we round scales to be multiples of 1/8, because gcd(256, 120) = 8.
 
 # My Display Doesn't Support VRR
 You can remove the annoying `HDMI-A-1: Cannot enable VRR, display or compositor may not support it.` messages by disabling VRR for the display.
