@@ -118,6 +118,26 @@ Set maximum value for auto scaling. Ignored if below AUTO_SCALE_MIN.
 AUTO_SCALE_MAX: 2.5
 ```
 
+### SCALE_ROUND_TO
+
+Round scales to 0.125 (default), 0.25, 0.5 or 1.0
+
+0.125 (1/8) is the minimum, see [FAQ: On Scale And Blurring](https://github.com/alex-courtis/way-displays/wiki/FAQ#on-scale-and-blurring)
+
+This applies to all scales, including custom [SCALE](https://github.com/alex-courtis/way-displays/wiki/Configuration#scale)
+
+```yaml
+SCALE_ROUND_TO: 0.125
+```
+
+### SCALE_ROUND_STRATEGY
+
+Round scales to NEAREST (default), UP or DOWN
+
+```yaml
+SCALE_ROUND_STRATEGY: NEAREST
+```
+
 ### SCALE
 
 Auto scale may be overridden with custom scales for each display e.g.
