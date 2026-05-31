@@ -102,6 +102,14 @@ This may be disabled and scale 1 will be used, unless a `SCALE` has been specifi
 AUTO_SCALE: false
 ```
 
+### AUTO_SCALE_DPI
+
+DPI for auto scaling, default 96, minimum 8
+
+```yaml
+AUTO_SCALE_DPI: 96
+```
+
 ### AUTO_SCALE_MIN
 
 Set minimum value for auto scaling. The default is 1.0.
