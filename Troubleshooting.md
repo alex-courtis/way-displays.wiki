@@ -1,3 +1,17 @@
+# Reapply
+
+If your displays are in an inconsistent state or changes have not been applied, try
+
+```sh
+way-displays --reapply
+```
+
+For all displays:
+1. Clear current mode
+2. Disable
+3. Clear any failed modes
+4. Enable according to configuration
+
 # Logs Tell You Everything
 
 The logs contain initial state and configuration. All activity is logged from any source: CLI, hotplug, `cfg.yaml` changes etc.
