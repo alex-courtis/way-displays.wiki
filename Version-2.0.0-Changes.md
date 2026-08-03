@@ -8,6 +8,12 @@ Package maintainers will need to change the dependency.
 
 The libyaml dependency will need to be installed when building, see [CONTRIBUTING.md](https://github.com/alex-courtis/way-displays/blob/master/CONTRIBUTING.md)
 
+## IPC
+
+Head `MODES_FAILED` is a new array with failed modes, which are no longer present in `MODES`.
+
+Mode `PREFERRED` has been removed and replaced with the new `MODE_PREFERRED` map in head.
+
 # Non Breaking Changes
 
 ## `cfg.yaml` Schema Changes
@@ -98,6 +104,8 @@ Rounding is controlled via `SCALE_ROUND_STRATEGY` of `NEAREST` (default), `UP` o
 ## `LAPTOP_LID_MONITOR`
 
 When false, this disables all laptop lid detection.
+
+A log explaining this setting occurs on libinput permission failure.
 
 ## `LID` Condition
 
