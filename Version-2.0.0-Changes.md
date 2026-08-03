@@ -128,3 +128,8 @@ DISABLED:
 ## Coloured Logs
 
 When outputting to a console, lines are coloured, except for INFO.
+
+# WIP
+
+## Warnings on invalid cfg.yaml entries
+
