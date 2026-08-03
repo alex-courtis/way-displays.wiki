@@ -1,5 +1,30 @@
 Work in progress, DRAFT
 
+<!-- 
+https://github.com/jonschlinkert/markdown-toc
+markdown-toc --maxdepth=2 -i Version-2.0.0-Changes.md
+-->
+
+<!-- toc -->
+
+- [Breaking Changes](#breaking-changes)
+  * [libyaml Replaces yaml-cpp](#libyaml-replaces-yaml-cpp)
+  * [IPC](#ipc)
+- [Non Breaking Changes](#non-breaking-changes)
+  * [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
+  * [Compact YAML Formatting](#compact-yaml-formatting)
+- [Additional Features](#additional-features)
+  * [`--reapply`](#--reapply)
+  * [`SCALE_ROUND_TO` and `SCALE_ROUND_STRATEGY`](#scale_round_to-and-scale_round_strategy)
+  * [Additional DISABLED CLI Features](#additional-disabled-cli-features)
+  * [`LAPTOP_LID_MONITOR`](#laptop_lid_monitor)
+  * [`LID` Condition](#lid-condition)
+  * [Coloured Logs](#coloured-logs)
+- [WIP](#wip)
+  * [Warnings on invalid cfg.yaml entries](#warnings-on-invalid-cfgyaml-entries)
+
+<!-- tocstop -->
+
 # Breaking Changes
 
 ## libyaml Replaces yaml-cpp
