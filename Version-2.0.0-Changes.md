@@ -56,6 +56,31 @@ Other sequence indentations are still supported when reading.
 
 # Additional Features
 
+## `--reapply`
+
+Attempt to reapply when the displays are in an inconsistent or incorrect state.
+
+Disables all displays, clears current/failed mode and enables according to config.
+
+Example logs:
+
+```
+Reapply:
+  DP-7:
+    1: Clear current mode
+    2: Disable
+    3: Clear failed modes:
+      3440x1440@60Hz (59,999mHz) (preferred)
+      3840x2160@30Hz (30,000mHz)
+      3840x2160@30Hz (29,970mHz)
+    4: Enable according to config
+  eDP-1:
+    1: Clear current mode
+    2: Disable
+    3: Enable with mode:
+      2256x1504@60Hz (59,999mHz) (preferred)
+```
+
 ## `SCALE_ROUND_TO` and `SCALE_ROUND_STRATEGY`
 
 `SCALE_ROUND_TO` directs scale to be rounded to the nearest `0.125` (default), `0.25`, `0.5` or `1`
