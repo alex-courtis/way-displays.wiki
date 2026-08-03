@@ -124,3 +124,7 @@ DISABLED:
       - 'HDMI-2'
       LID: OPEN
 ```
+
+## Coloured Logs
+
+When outputting to a console, lines are coloured, except for INFO.
