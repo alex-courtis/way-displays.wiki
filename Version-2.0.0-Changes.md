@@ -62,10 +62,32 @@ Other sequence indentations are still supported when reading.
 
 Rounding is controlled via `SCALE_ROUND_STRATEGY` of `NEAREST` (default), `UP` or `DOWN`
 
-## DISABLED CLI Support
+## Additional DISABLED CLI Features
 
 `way-displays --toggle DISABLED <my display>` functions in all cases, not just the conditionally disabled cases.
 
 `--enable` and `--disable` now temporarily toggle conditionally disabled displays, as per existing `--toggle` functionality.
 
 `--enable` and `--disable` are not applied when they would clash with an inactive conditional disable.
+
+## `LAPTOP_LID_MONITOR`
+
+When false, this disables all laptop lid detection.
+
+## `LID` Condition
+
+New DISABLED condition for laptop lid: `CLOSED`, `OPEN` or `NOT_PRESENT` e.g.
+
+eDP-1 will be disabled when:
+- lid is closed  OR 
+- HDMI-2 is plugged AND lid is open
+
+```yaml
+DISABLED:
+  'eDP-1':
+    IF:
+    - LID: CLOSED
+    - PLUGGED:
+      - 'HDMI-2'
+      LID: OPEN
+```
