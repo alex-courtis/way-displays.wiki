@@ -1,4 +1,6 @@
-# libyaml Replaces yaml-cpp
+# Breaking Changes
+
+## libyaml Replaces yaml-cpp
 
 way-displays has been migrated from the [libyaml](https://github.com/yaml/libyaml) parser and emitter, replacing [yaml-cpp](https://github.com/jbeder/yaml-cpp)
 
@@ -6,7 +8,9 @@ Package maintainers will need to change the dependency.
 
 The libyaml dependency will need to be installed when building, see [CONTRIBUTING.md](https://github.com/alex-courtis/way-displays/blob/master/CONTRIBUTING.md)
 
-# `cfg.yaml` Schema Changes
+# Non Breaking Changes
+
+## `cfg.yaml` Schema Changes
 
 way-displays 2.0 has deprecated some arrays, replacing `NAME_DESC` with keyed maps.
 
@@ -31,7 +35,7 @@ This is a non-breaking change however compatibility will be removed in version 3
 
 Please  `way-displays --write`  to upgrade your `cfg.yaml`
 
-# Compact YAML Formatting
+## Compact YAML Formatting
 
 When writing `cfg.yaml` via `way-displays --write`, compact sequence indentation is used e.g.
 
@@ -49,3 +53,19 @@ ORDER:
 ```
 
 Other sequence indentations are still supported when reading.
+
+# Additional Features
+
+## `SCALE_ROUND_TO` and `SCALE_ROUND_STRATEGY`
+
+`SCALE_ROUND_TO` directs scale to be rounded to the nearest `0.125` (default), `0.25`, `0.5` or `1`
+
+Rounding is controlled via `SCALE_ROUND_STRATEGY` of `NEAREST` (default), `UP` or `DOWN`
+
+## DISABLED CLI Support
+
+`way-displays --toggle DISABLED <my display>` functions in all cases, not just the conditionally disabled cases.
+
+`--enable` and `--disable` now temporarily toggle conditionally disabled displays, as per existing `--toggle` functionality.
+
+`--enable` and `--disable` are not applied when they would clash with an inactive conditional disable.
