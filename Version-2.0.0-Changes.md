@@ -17,6 +17,4 @@ is now expressed as
 ```
 This is a non-breaking change however compatibility will be removed in version 3.0
 
-See
-
 Please  `way-displays --write`  to upgrade your `cfg.yaml`
