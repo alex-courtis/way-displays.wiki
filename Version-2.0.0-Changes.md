@@ -2,7 +2,7 @@ Work in progress, DRAFT
 
 <!-- 
 https://github.com/jonschlinkert/markdown-toc
-markdown-toc --maxdepth=2 -i Version-2.0.0-Changes.md
+markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
 -->
 
 <!-- toc -->
@@ -12,6 +12,8 @@ markdown-toc --maxdepth=2 -i Version-2.0.0-Changes.md
   * [IPC](#ipc)
 - [Non Breaking Changes](#non-breaking-changes)
   * [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
+    + [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
+    + [`MAX_PREFERRED_REFRESH` Moved To `MODE`](#max_preferred_refresh-moved-to-mode)
   * [Compact YAML Formatting](#compact-yaml-formatting)
 - [Additional Features](#additional-features)
   * [`--reapply`](#--reapply)
@@ -45,7 +47,11 @@ Mode `PREFERRED` has been removed and replaced with the new `MODE_PREFERRED` map
 
 ## `cfg.yaml` Schema Changes
 
-way-displays 2.0 has deprecated some arrays, replacing `NAME_DESC` with keyed maps.
+These are non-breaking change however compatibility will be removed in version 3.0
+
+Please  `way-displays --write`  to upgrade your `cfg.yaml`
+
+### `NAME_DESC` Arrays Replaced With Keyed Maps
 
 This affects: `DISABLED`, `MODE`, `SCALE` and `TRANSFORM`
 
@@ -64,9 +70,23 @@ is now expressed as
     'DP-2': 1.5
 ```
 
-This is a non-breaking change however compatibility will be removed in version 3.0
+### `MAX_PREFERRED_REFRESH` Moved To `MODE`
 
-Please  `way-displays --write`  to upgrade your `cfg.yaml`
+This has been moved to a boolean in `MODE`
+
+e.g.
+```yaml
+MAX_PREFERRED_REFRESH:
+- DP-7
+```
+
+is now expressed as
+
+```yaml
+MODE:
+  DP-7:
+    MAX_PREFERRED_REFRESH: TRUE
+```
 
 ## Compact YAML Formatting
 
