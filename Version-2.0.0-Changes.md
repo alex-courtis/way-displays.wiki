@@ -51,6 +51,8 @@ These are non-breaking change however compatibility will be removed in version 3
 
 Please  `way-displays --write`  to upgrade your `cfg.yaml`
 
+See [schema](https://raw.githubusercontent.com/alex-courtis/way-displays/refs/heads/master/schema/cfg-2.0.0.yaml) and example [cfg.yaml](https://raw.githubusercontent.com/alex-courtis/way-displays/refs/heads/master/examples/cfg.yaml)
+
 ### `NAME_DESC` Arrays Replaced With Keyed Maps
 
 This affects: `DISABLED`, `MODE`, `SCALE` and `TRANSFORM`
@@ -106,6 +108,31 @@ ORDER:
 ```
 
 Other sequence indentations are still supported when reading.
+
+## `LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition
+
+A default condition is now used to disable laptop display on lid closed:
+
+```yaml
+DISABLED:
+  '!^eDP-[0-9]':
+    IF:
+    - LID: CLOSED
+```
+
+If `LAPTOP_DISPLAY_PREFIX` is present it will be migrated e.g.
+
+```yaml
+LAPTOP_DISPLAY_PREFIX: mDP
+```
+
+will be relpaced with
+```yaml
+DISABLED:
+  '!^mDP':
+    IF:
+    - LID: CLOSED
+```
 
 # Additional Features
 
