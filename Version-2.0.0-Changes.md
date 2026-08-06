@@ -10,11 +10,10 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
 - [Breaking Changes](#breaking-changes)
   * [libyaml Replaces yaml-cpp](#libyaml-replaces-yaml-cpp)
   * [IPC](#ipc)
-- [Non Breaking Changes](#non-breaking-changes)
-  * [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
-    + [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
-    + [`LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition](#laptop_display_prefix-replaced-with-disabled-condition)
-    + [`MAX_PREFERRED_REFRESH` Moved To `MODE`](#max_preferred_refresh-moved-to-mode)
+- [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
+  * [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
+  * [`LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition](#laptop_display_prefix-replaced-with-disabled-condition)
+  * [`MAX_PREFERRED_REFRESH` Moved To `MODE`](#max_preferred_refresh-moved-to-mode)
   * [Compact YAML Formatting](#compact-yaml-formatting)
 - [Additional Features](#additional-features)
   * [`--reapply`](#--reapply)
@@ -44,9 +43,7 @@ Head `MODES_FAILED` is a new array with failed modes, which are no longer presen
 
 Mode `PREFERRED` has been removed and replaced with the new `MODE_PREFERRED` map in head.
 
-# Non Breaking Changes
-
-## `cfg.yaml` Schema Changes
+# `cfg.yaml` Schema Changes
 
 These are non-breaking change however compatibility will be removed in version 3.0
 
@@ -54,7 +51,7 @@ Please  `way-displays --write`  to upgrade your `cfg.yaml`
 
 See [schema](https://raw.githubusercontent.com/alex-courtis/way-displays/refs/heads/master/schema/cfg-2.0.0.yaml) and example [cfg.yaml](https://raw.githubusercontent.com/alex-courtis/way-displays/refs/heads/master/examples/cfg.yaml)
 
-### `NAME_DESC` Arrays Replaced With Keyed Maps
+## `NAME_DESC` Arrays Replaced With Keyed Maps
 
 This affects: `DISABLED`, `MODE`, `SCALE` and `TRANSFORM`
 
@@ -73,7 +70,7 @@ is now expressed as
     'DP-2': 1.5
 ```
 
-### `LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition
+## `LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition
 
 A default condition is now used to disable laptop display on lid closed:
 
@@ -98,7 +95,7 @@ DISABLED:
     - LID: CLOSED
 ```
 
-### `MAX_PREFERRED_REFRESH` Moved To `MODE`
+## `MAX_PREFERRED_REFRESH` Moved To `MODE`
 
 This has been moved to a boolean in `MODE`
 
