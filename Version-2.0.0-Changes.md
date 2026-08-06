@@ -13,8 +13,8 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
 - [Non Breaking Changes](#non-breaking-changes)
   * [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
     + [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
+    + [`LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition](#laptop_display_prefix-replaced-with-disabled-condition)
     + [`MAX_PREFERRED_REFRESH` Moved To `MODE`](#max_preferred_refresh-moved-to-mode)
-  * [`LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition](#laptop_display_prefix-replaced-with-disabled-condition)
   * [Compact YAML Formatting](#compact-yaml-formatting)
 - [Additional Features](#additional-features)
   * [`--reapply`](#--reapply)
@@ -73,25 +73,7 @@ is now expressed as
     'DP-2': 1.5
 ```
 
-### `MAX_PREFERRED_REFRESH` Moved To `MODE`
-
-This has been moved to a boolean in `MODE`
-
-e.g.
-```yaml
-MAX_PREFERRED_REFRESH:
-- DP-7
-```
-
-is now expressed as
-
-```yaml
-MODE:
-  DP-7:
-    MAX_PREFERRED_REFRESH: TRUE
-```
-
-## `LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition
+### `LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition
 
 A default condition is now used to disable laptop display on lid closed:
 
@@ -114,6 +96,24 @@ DISABLED:
   '!^mDP':
     IF:
     - LID: CLOSED
+```
+
+### `MAX_PREFERRED_REFRESH` Moved To `MODE`
+
+This has been moved to a boolean in `MODE`
+
+e.g.
+```yaml
+MAX_PREFERRED_REFRESH:
+- DP-7
+```
+
+is now expressed as
+
+```yaml
+MODE:
+  DP-7:
+    MAX_PREFERRED_REFRESH: TRUE
 ```
 
 ## Compact YAML Formatting
