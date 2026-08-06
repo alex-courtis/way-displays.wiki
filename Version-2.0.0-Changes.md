@@ -14,6 +14,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
   * [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
     + [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
     + [`MAX_PREFERRED_REFRESH` Moved To `MODE`](#max_preferred_refresh-moved-to-mode)
+  * [`LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition](#laptop_display_prefix-replaced-with-disabled-condition)
   * [Compact YAML Formatting](#compact-yaml-formatting)
 - [Additional Features](#additional-features)
   * [`--reapply`](#--reapply)
@@ -90,25 +91,6 @@ MODE:
     MAX_PREFERRED_REFRESH: TRUE
 ```
 
-## Compact YAML Formatting
-
-When writing `cfg.yaml` via `way-displays --write`, compact sequence indentation is used e.g.
-
-```yaml
-ORDER:
-- XG349C
-- M28U
-```
-
-is used instead of 
-```yaml
-ORDER:
-  - XG349C
-  - M28U
-```
-
-Other sequence indentations are still supported when reading.
-
 ## `LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition
 
 A default condition is now used to disable laptop display on lid closed:
@@ -133,6 +115,25 @@ DISABLED:
     IF:
     - LID: CLOSED
 ```
+
+## Compact YAML Formatting
+
+When writing `cfg.yaml` via `way-displays --write`, compact sequence indentation is used e.g.
+
+```yaml
+ORDER:
+- XG349C
+- M28U
+```
+
+is used instead of 
+```yaml
+ORDER:
+  - XG349C
+  - M28U
+```
+
+Other sequence indentations are still supported when reading.
 
 # Additional Features
 
