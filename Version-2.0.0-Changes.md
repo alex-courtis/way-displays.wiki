@@ -19,6 +19,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
   * [`--reapply`](#--reapply)
   * [`SCALE_ROUND_TO` and `SCALE_ROUND_STRATEGY`](#scale_round_to-and-scale_round_strategy)
   * [Additional DISABLED CLI Features](#additional-disabled-cli-features)
+  * [Verbose `DISABLED` Conditions](#verbose-disabled-conditions)
   * [`LAPTOP_LID_MONITOR`](#laptop_lid_monitor)
   * [`LID` Condition](#lid-condition)
   * [Coloured Logs](#coloured-logs)
@@ -93,6 +94,17 @@ DISABLED:
   '!^mDP':
     IF:
     - LID: CLOSED
+```
+
+The active lid condition will be printed when present or activated e.g.
+```
+
+Active configuration:
+  ...
+  Disabled:
+    !^eDP-[0-9]
+      IF
+        lid closed
 ```
 
 ## `MAX_PREFERRED_REFRESH` Moved To `MODE`
@@ -172,6 +184,27 @@ Rounding is controlled via `SCALE_ROUND_STRATEGY` of `NEAREST` (default), `UP` o
 `--enable` and `--disable` now temporarily toggle conditionally disabled displays, as per existing `--toggle` functionality.
 
 `--enable` and `--disable` are not applied when they would clash with an inactive conditional disable.
+
+## Verbose `DISABLED` Conditions
+
+Any conditional `DISABLED` will be printed whenever appropriate e.g.
+```
+way-displays -t disabled 'edp-1'
+
+Applying eDP-1 DISABLED override of conditions:
+    !^eDP-[0-9]
+      IF
+        DP-7 plugged AND HDMI-1 plugged
+          OR
+        lid closed
+```
+
+A briefer message will be displayed in callback messages e.g.
+
+```
+BOE 0x0BCA (eDP-1)
+  disabled: HDMI-A plugged
+```
 
 ## `LAPTOP_LID_MONITOR`
 
