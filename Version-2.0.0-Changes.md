@@ -8,7 +8,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
 <!-- toc -->
 
 - [Breaking Changes](#breaking-changes)
-  * [libyaml Packagers: Replaces yaml-cpp](#libyaml-replaces-yaml-cpp)
+  * [Packagers: libyaml Replaces yaml-cpp](#packagers-libyaml-replaces-yaml-cpp)
   * [IPC](#ipc)
 - [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
   * [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
@@ -17,6 +17,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
   * [Compact YAML Formatting](#compact-yaml-formatting)
 - [Additional Features](#additional-features)
   * [`--reapply`](#--reapply)
+  * [`--list`](#--list)
   * [`SCALE_ROUND_TO` and `SCALE_ROUND_STRATEGY`](#scale_round_to-and-scale_round_strategy)
   * [Additional DISABLED CLI Features](#additional-disabled-cli-features)
   * [Verbose `DISABLED` Conditions](#verbose-disabled-conditions)
@@ -30,7 +31,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
 
 # Breaking Changes
 
-## libyaml Replaces yaml-cpp
+## Packagers: libyaml Replaces yaml-cpp
 
 way-displays has been migrated from the [libyaml](https://github.com/yaml/libyaml) parser and emitter, replacing [yaml-cpp](https://github.com/jbeder/yaml-cpp)
 
@@ -169,6 +170,22 @@ Reapply:
     2: Disable
     3: Enable with mode:
       2256x1504@60Hz (59,999mHz) (preferred)
+```
+
+## `--list`
+
+Briefly show a list of connected displays:
+- Name/description
+- Scale
+- VRR
+- Width, height, refresh
+- Disabled
+
+e.g.
+
+```
+BOE 0x0BCA (eDP-1)                                             disabled
+GIGA-BYTE TECHNOLOGY CO., LTD. Gigabyte M32Q 0x0000064C (DP-2) 1.000 VRR  2560 x 1440 @ 165 Hz
 ```
 
 ## `SCALE_ROUND_TO` and `SCALE_ROUND_STRATEGY`
