@@ -23,6 +23,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
   * [Verbose `DISABLED` Conditions](#verbose-disabled-conditions)
   * [`LAPTOP_LID_MONITOR`](#laptop_lid_monitor)
   * [`LID` Condition](#lid-condition)
+  * [AUTO_SCALE_DPI](#auto_scale_dpi)
   * [Coloured Logs](#coloured-logs)
 - [WIP](#wip)
   * [Warnings on invalid cfg.yaml entries](#warnings-on-invalid-cfgyaml-entries)
@@ -246,6 +247,10 @@ DISABLED:
       - 'HDMI-2'
       LID: OPEN
 ```
+
+## AUTO_SCALE_DPI
+
+Set the DPI used for `AUTO_SCALE`. Defaults to 96.
 
 ## Coloured Logs
 
