@@ -8,7 +8,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
 <!-- toc -->
 
 - [Breaking Changes](#breaking-changes)
-  * [libyaml Replaces yaml-cpp](#libyaml-replaces-yaml-cpp)
+  * [libyaml Packagers: Replaces yaml-cpp](#libyaml-replaces-yaml-cpp)
   * [IPC](#ipc)
 - [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
   * [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
