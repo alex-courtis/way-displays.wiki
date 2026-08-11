@@ -1,4 +1,4 @@
-Work in progress, DRAFT
+# way-displays Version 2.0.0, 2026-09-17
 
 <!-- 
 https://github.com/jonschlinkert/markdown-toc
@@ -26,8 +26,6 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
   * [`LID` Condition](#lid-condition)
   * [AUTO_SCALE_DPI](#auto_scale_dpi)
   * [Coloured Logs](#coloured-logs)
-- [WIP](#wip)
-  * [Warnings on invalid cfg.yaml entries](#warnings-on-invalid-cfgyaml-entries)
 
 <!-- tocstop -->
 
@@ -262,8 +260,3 @@ Set the DPI used for `AUTO_SCALE`. Defaults to 96.
 ## Coloured Logs
 
 When outputting to a console, lines are coloured, except for INFO.
-
-# WIP
-
-## Warnings on invalid cfg.yaml entries
-
