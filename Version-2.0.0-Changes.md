@@ -10,6 +10,7 @@ markdown-toc --maxdepth=3 -i Version-2.0.0-Changes.md
 - [Breaking Changes](#breaking-changes)
   * [Packagers: libyaml Replaces yaml-cpp](#packagers-libyaml-replaces-yaml-cpp)
   * [IPC](#ipc)
+- [Documentation Additions](#documentation-additions)
 - [`cfg.yaml` Schema Changes](#cfgyaml-schema-changes)
   * [`NAME_DESC` Arrays Replaced With Keyed Maps](#name_desc-arrays-replaced-with-keyed-maps)
   * [`LAPTOP_DISPLAY_PREFIX` Replaced With `DISABLED` Condition](#laptop_display_prefix-replaced-with-disabled-condition)
