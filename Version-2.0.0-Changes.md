@@ -46,6 +46,12 @@ Head `MODES_FAILED` is a new array with failed modes, which are no longer presen
 
 Mode `PREFERRED` has been removed and replaced with the new `MODE_PREFERRED` map in head.
 
+# Documentation Additions
+
+New man page available: [`man 5 way-displays`](https://github.com/alex-courtis/way-displays/blob/master/doc/way-displays.5.md) for `cfg.yaml` config file reference.
+
+Existing man page updated and available online: [`man way-displays`](https://github.com/alex-courtis/way-displays/blob/master/doc/way-displays.1.md) for server and CLI details.
+
 # `cfg.yaml` Schema Changes
 
 These are non-breaking change however compatibility will be removed in version 3.0
