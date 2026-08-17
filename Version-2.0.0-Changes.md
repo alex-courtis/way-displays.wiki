@@ -1,4 +1,4 @@
-# way-displays Version 2.0.0, 2026-09-17
+# way-displays Version 2.0.0, 2026-08-17
 
 <!-- 
 https://github.com/jonschlinkert/markdown-toc
